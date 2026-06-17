@@ -1,4 +1,4 @@
-table 60604 "Expense ledger entry"
+table 60404 "Expense ledger entry"
 {
     DataClassification = ToBeClassified;
 

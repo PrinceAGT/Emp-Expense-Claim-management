@@ -17,8 +17,10 @@ table 60402 "Expense-Claim-Header"
             var
                 Employees: Record Employees;
             begin
-                if Employees.Get("Employee No.") then
+                if Employees.Get("Employee No.") then begin
                     "Employee Name" := Employees.Name;
+                    "Max Amount" := Employees."Max Claim Amount";
+                end;
             end;
         }
         field(3; "Employee Name"; Text[100])
@@ -36,9 +38,15 @@ table 60402 "Expense-Claim-Header"
         }
         field(6; "Total Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Editable = false;
         }
-        field(7; "Rejection Reason"; Text[250])
+        field(7; "Max Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(8; "Rejection Reason"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'Rejection Reason';

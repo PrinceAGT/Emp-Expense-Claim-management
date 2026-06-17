@@ -26,6 +26,7 @@ codeunit 60401 "Expense Claim Management1"
     procedure SubmitForApproval(var ExpenseClaimHeader: Record "Expense-Claim-Header")
     var
         ExpenseClaimLine: Record "Expense Claim Line";
+        ExpenseSetup: Record "Expense Management Setup";
     begin
         if ExpenseClaimHeader.Status <> ExpenseClaimHeader.Status::Open then
             Error('Only Open claims can be submitted');
@@ -77,19 +78,11 @@ codeunit 60401 "Expense Claim Management1"
         if ExpenseClaimHeader.Status <> ExpenseClaimHeader.Status::Approved then
             Error('Only Approved claims can be posted');
 
-        TotalAmount := 0;
-        ExpenseClaimLine.SetRange("Claim No.", ExpenseClaimHeader."Claim No.");
-
-        if ExpenseClaimLine.FindSet() then
-            repeat
-                TotalAmount += ExpenseClaimLine.Amount;
-            until ExpenseClaimLine.Next() = 0;
-
         ExpenseLedgerEntry.Init();
         ExpenseLedgerEntry.Validate("Employee No.", ExpenseClaimHeader."Employee No.");
         ExpenseLedgerEntry.Validate("Claim No.", ExpenseClaimHeader."Claim No.");
         ExpenseLedgerEntry.Validate("Posting date", Today);
-        ExpenseLedgerEntry.Validate(Amount, TotalAmount);
+        ExpenseLedgerEntry.Validate(Amount, ExpenseClaimHeader."Total Amount");
         ExpenseLedgerEntry.Insert();
 
         ExpenseClaimHeader.Status := ExpenseClaimHeader.Status::Posted;

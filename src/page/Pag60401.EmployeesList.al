@@ -3,7 +3,7 @@ page 60401 EmployeesList
     PageType = List;
     ApplicationArea = All;
     UsageCategory = Lists;
-    SourceTable = employees;
+    SourceTable = Employees;
 
     layout
     {
@@ -13,11 +13,32 @@ page 60401 EmployeesList
             {
                 field("No."; Rec."No.")
                 {
-                    caption = 'No.';
+                    ApplicationArea = All;
+                    Caption = 'No.';
                 }
-                field("Name"; Rec."Name")
+                field(Name; Rec.Name)
                 {
-                    caption = 'Employee Name';
+                    ApplicationArea = All;
+                    Caption = 'Employee Name';
+                }
+                field("Max Claim Amount"; Rec."Max Claim Amount")
+                {
+                    ApplicationArea = All;
+                }
+                field("Total Claimed Amount"; Rec."Total Claimed Amount")
+                {
+                    ApplicationArea = All;
+
+                }
+                field("Total Approved Amount"; Rec."Total Approved Amount")
+                {
+                    ApplicationArea = All;
+
+                }
+                field("Total Posted Amount"; Rec."Total Posted Amount")
+                {
+                    ApplicationArea = All;
+
                 }
             }
         }

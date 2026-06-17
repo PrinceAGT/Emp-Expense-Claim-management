@@ -35,4 +35,20 @@ page 60405 "Expense Ledger Entry Page"
             }
         }
     }
+    actions
+    {
+        area(Processing)
+        {
+            action(PrintReport)
+            {
+                Caption = 'Print Expense Statement';
+                ApplicationArea = All;
+                Image = Print;
+                trigger OnAction()
+                begin
+                    Report.RunModal(Report::"Employee Expense Statement");
+                end;
+            }
+        }
+    }
 }

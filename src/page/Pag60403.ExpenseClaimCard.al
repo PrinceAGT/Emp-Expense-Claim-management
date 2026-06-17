@@ -35,6 +35,11 @@ page 60403 "Expense Claim Card"
                     ApplicationArea = All;
                     Editable = false;
                 }
+                field("Max Amount"; Rec."Max Amount")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
                 field("Total Amount"; Rec."Total Amount")
                 {
                     ApplicationArea = All;
@@ -130,4 +135,11 @@ page 60403 "Expense Claim Card"
             }
         }
     }
+    trigger OnAfterGetRecord()
+    var
+        Employees: Record Employees;
+    begin
+        if Employees.Get(Rec."Employee No.") then
+            Rec."Max Amount" := Employees."Max Claim Amount";
+    end;
 }

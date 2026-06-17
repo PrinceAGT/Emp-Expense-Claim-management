@@ -1,4 +1,4 @@
-table 60605 "Expense claim audit log"
+table 60405 "Expense claim audit log"
 {
     DataClassification = ToBeClassified;
 

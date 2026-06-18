@@ -11,7 +11,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.1.30001.02</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-06-17T09:03:32.3982519Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-06-18T05:42:37.9484112Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -32,19 +32,19 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>2.89687cm</Width>
+                  <Width>1.94437cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.87042cm</Width>
+                  <Width>2.05021cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.48917cm</Width>
+                  <Width>2.80125cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.05562cm</Width>
+                  <Width>3.08209cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.76458cm</Width>
+                  <Width>5.19875cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>2.92333cm</Width>
@@ -611,6 +611,7 @@
                                   <Value>=Fields!ClaimDate.Value</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
+                                    <Format>MM/dd/yyyy</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -974,6 +975,11 @@
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
                             <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -1014,6 +1020,11 @@
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
                             <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -1060,7 +1071,7 @@
             <Top>0.03528cm</Top>
             <Left>0cm</Left>
             <Height>2.31207cm</Height>
-            <Width>17.99999cm</Width>
+            <Width>18cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1158,6 +1169,7 @@
                       <Value>=Globals!ExecutionTime</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
+                        <Format>M/d/yyyy</Format>
                       </Style>
                     </TextRun>
                   </TextRuns>

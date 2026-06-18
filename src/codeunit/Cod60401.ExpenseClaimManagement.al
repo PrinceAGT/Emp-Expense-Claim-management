@@ -26,7 +26,7 @@ codeunit 60401 "Expense Claim Management1"
     procedure SubmitForApproval(var ExpenseClaimHeader: Record "Expense-Claim-Header")
     var
         ExpenseClaimLine: Record "Expense Claim Line";
-        ExpenseSetup: Record "Expense Management Setup";
+        Employees: Record Employees;
     begin
         if ExpenseClaimHeader.Status <> ExpenseClaimHeader.Status::Open then
             Error('Only Open claims can be submitted');
@@ -37,6 +37,13 @@ codeunit 60401 "Expense Claim Management1"
 
         if ExpenseClaimHeader."Total Amount" <= 0 then
             Error('Total Amount must be greater than zero');
+
+        if Employees.Get(ExpenseClaimHeader."Employee No.") then begin
+            Employees.CalcFields("Total Posted Amount");
+            if Employees."Max Claim Amount" > 0 then
+                if (ExpenseClaimHeader."Total Amount" + Employees."Total Posted Amount") > Employees."Max Claim Amount" then
+                    Error('The claim amount exceeds the maximum allowed claim amount configured in Expense Management Setup.');
+        end;
 
         ExpenseClaimHeader.Status := ExpenseClaimHeader.Status::"Pending Approval";
         ExpenseClaimHeader.Modify();
